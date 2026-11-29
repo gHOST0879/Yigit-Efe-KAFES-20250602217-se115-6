@@ -2,26 +2,62 @@
 import java.util.Random;
 
 public class Expedition {  
-    //this class owns the map and game states
-    public void map(int mapRow,int mapCol){
-        Random r=new Random();
-        int[][] map=new int[mapCol][mapRow];
-        //coordinates of exit X
-        int exit_x=r.nextInt(1,mapCol);
-        int exit_y=r.nextInt(1,mapRow);
-        //0.0 is start S
-        int start_x=0;
-        int start_y=0;
-        //3 relics R
-        int[] relic_x=new int[2];
-        int[] relic_y=new int[2];
-        //3 hazards H
-        int[] hazards_x=new int[2];
-        int[] hazards_y=new int[2];
-        //1 supply cache C
-        int supply;
-        //player display is X
-        //other empty points are .
+    public void map(int mapRow, int mapCol) {
+        Random r = new Random();
+        char[][] map = new char[mapRow][mapCol];
+
+        for (int i = 0; i < map.length; i++) {
+            for (int j = 0; j < map[i].length; j++) {
+                map[i][j] = '.';
+            }
+        }
+
+        int start_x = 0;
+        int start_y = 0;
+        map[start_x][start_y] = 'S';
+
+        int player_x = start_x;
+        int player_y = start_y;
+
+        int exit_x, exit_y;
+        do {
+            exit_x = r.nextInt(mapRow);
+            exit_y = r.nextInt(mapCol);
+        } while (map[exit_x][exit_y] != '.');
+        map[exit_x][exit_y] = 'E';
+
+        int[] relic_x = new int[3];
+        int[] relic_y = new int[3];
+        for (int i = 0; i < 3; i++) {
+            do {
+                relic_x[i] = r.nextInt(mapRow);
+                relic_y[i] = r.nextInt(mapCol);
+            } while (map[relic_x[i]][relic_y[i]] != '.');
+            map[relic_x[i]][relic_y[i]] = 'R';
+        }
+
+        int[] hazards_x = new int[3];
+        int[] hazards_y = new int[3];
+        for (int i = 0; i < 3; i++) {
+            do {
+                hazards_x[i] = r.nextInt(mapRow);
+                hazards_y[i] = r.nextInt(mapCol);
+            } while (map[hazards_x[i]][hazards_y[i]] != '.');
+            map[hazards_x[i]][hazards_y[i]] = 'H';
+        }
+
+        int supply_x, supply_y;
+        do {
+            supply_x = r.nextInt(mapRow);
+            supply_y = r.nextInt(mapCol);
+        } while (map[supply_x][supply_y] != '.');
+        map[supply_x][supply_y] = 'C';
+
+        for (int i = 0; i < map.length; i++) {
+            for (int j = 0; j < map[i].length; j++) {
+                System.out.print(map[i][j] + " ");
+            }
+            System.out.println();
+        }
     }
-    
 }

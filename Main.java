@@ -12,7 +12,6 @@ public class Main {
         int[][] position =new int[12][12];
         int relicMap=3;
         int relicPlayer=0;
-        char move= scanner.next().charAt(0);//I have planned to move the character with w a s d keys
         System.out.println("Please enter the row value and column value of the map (Both between 5 and 12 both included)");
         System.out.println("Row: ");
         int mapRow=scanner.nextInt();
@@ -24,5 +23,7 @@ public class Main {
         }
         int energy=4*mapCol*mapRow;
         final int maxEnergy=4*mapCol*mapRow;//i havent use ai here i google'd.
+        Expedition exp = new Expedition();
+         exp.map(mapRow, mapCol);
     }
 }
