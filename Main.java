@@ -8,6 +8,7 @@ public class Main {
         System.out.println("1. New Game");
         System.out.println("2. Exit");
         int menu = scanner.nextInt();
+        if(menu!=1) System.exit(1);
         int status = 1;//Status 1.active 2.abandoned 3.defeat 4.victory
         int[][] position =new int[12][12];
         int relicMap=3;

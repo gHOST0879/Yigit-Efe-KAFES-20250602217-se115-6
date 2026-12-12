@@ -69,20 +69,16 @@ public class Expedition {
     public char[][] move(char moveKey ,int mapCol ,int mapRow){
         map[player_y][player_x]='.';
         if(moveKey=='w'){
-            if(player_y==0);
-            else player_y-=1;
+            if(player_y!=0)player_y-=1;
         }
         if(moveKey=='a'){
-            if(player_x==0);
-            else player_x-=1;
+            if(player_x!=0)player_x-=1; 
         }
         if(moveKey=='s'){
-           if(player_x==mapRow-1);
-            else player_x+=1; 
+           if(player_y!=mapCol-1)player_y+=1;
         }
         if(moveKey=='d'){
-           if(player_x==mapCol-1);
-            else player_x+=1;  
+           if(player_x!=mapRow-1)player_x+=1;  
         }
         map[player_y][player_x]='@';
         return map;
