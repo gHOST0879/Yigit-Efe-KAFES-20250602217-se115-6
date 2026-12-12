@@ -1,8 +1,6 @@
-import java.util.Random;
 import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
-        Random random = new Random();
         Scanner scanner = new Scanner(System.in);
         System.out.println("MAIN MENU");
         System.out.println("1. New Game");
@@ -10,8 +8,6 @@ public class Main {
         int menu = scanner.nextInt();
         if(menu!=1) System.exit(1);
         int status = 1;//Status 1.active 2.abandoned 3.defeat 4.victory
-        int[][] position =new int[12][12];
-        int relicMap=3;
         int relicPlayer=0;
         System.out.println("Please enter the row value and column value of the map (Both between 5 and 12 both included)");
         System.out.println("Row: ");
@@ -23,10 +19,9 @@ public class Main {
             System.exit(1);
         }
         int energy=4*mapCol*mapRow;
-        final int maxEnergy=4*mapCol*mapRow;//i havent use ai here i google'd.
         boolean isExit=false;
         Expedition exp = new Expedition();
-        char[][] map=exp.createMap(mapRow, mapCol);
+        char[][] map=exp.createMap(mapCol, mapRow);
         do{
             exp.printmap(map);
             System.out.println("Energy: "+energy);

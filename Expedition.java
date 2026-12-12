@@ -18,9 +18,9 @@ public class Expedition {
         Random r = new Random();
         map = new char[mapCol][mapRow];
 
-        for (int i = 0; i < map.length; i++) {
-            for (int j = 0; j < map[i].length; j++) {
-                map[i][j] = '.';
+        for (char[] map1 : map) {
+            for (int j = 0; j < map1.length; j++) {
+                map1[j] = '.';
             }
         }
 
@@ -28,7 +28,6 @@ public class Expedition {
         player_x = 0;
         player_y = 0;
         map[player_x][player_y] = '@';
-        int exit_x, exit_y;
         do {
             exit_x = r.nextInt(mapCol);
             exit_y = r.nextInt(mapRow);
@@ -66,12 +65,11 @@ public class Expedition {
         return map;
     }
     public void printmap(char[][] map){
-         for (int i = 0; i < map.length; i++) {
-            for (int j = 0; j < map[i].length; j++) {
-                System.out.print(map[i][j] + " ");
+        for (char[] map1 : map) {
+            for (int j = 0; j < map1.length; j++) {
+                System.out.print(map1[j] + " ");
             }
             System.out.println();
-    
         }
     }
 
