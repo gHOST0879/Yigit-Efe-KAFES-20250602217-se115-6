@@ -5,6 +5,7 @@ public class Expedition {
     char[][] map;  
     int player_x;
     int player_y;
+
     public char[][] createMap(int mapRow, int mapCol) {
         Random r = new Random();
         map = new char[mapRow][mapCol];
@@ -17,11 +18,10 @@ public class Expedition {
 
         int start_x = 0;
         int start_y = 0;
-        map[start_x][start_y] = 'S';
 
         player_x = start_x;
         player_y = start_y;
-
+        map[player_x][player_y] = '@';
         int exit_x, exit_y;
         do {
             exit_x = r.nextInt(mapRow);
@@ -68,7 +68,7 @@ public class Expedition {
         }
     }
 
-    public char[][] move(char moveKey){
+    public char[][] move(char moveKey ,int mapCol ,int mapRow){
         if(moveKey=='w'){
             if(player_y==0);
             else player_y-=1;
@@ -78,15 +78,13 @@ public class Expedition {
             else player_x-=1;
         }
         if(moveKey=='s'){
-           if(player_x==0);
+           if(player_x==mapRow);
             else player_x+=1; 
         }
         if(moveKey=='d'){
-           if(player_x==0);
+           if(player_x==mapCol);
             else player_x+=1;  
         }
-        
-        
         return map;
     }
 }

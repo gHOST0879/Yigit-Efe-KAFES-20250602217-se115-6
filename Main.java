@@ -25,7 +25,11 @@ public class Main {
         final int maxEnergy=4*mapCol*mapRow;//i havent use ai here i google'd.
         Expedition exp = new Expedition();
         char[][] map=exp.createMap(mapRow, mapCol);
-        exp.printmap(map);
-        
+        do{
+            exp.printmap(map);
+            System.out.println("Movement: ");
+            char moveKey = scanner.next().charAt(0);
+            exp.move(moveKey, mapCol, mapRow);
+        }while(status==1);
     }
 }
