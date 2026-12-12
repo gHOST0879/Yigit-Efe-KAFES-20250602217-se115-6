@@ -33,7 +33,7 @@ public class Expedition {
             exit_x = r.nextInt(mapCol);
             exit_y = r.nextInt(mapRow);
         } while (map[exit_x][exit_y] != '.');
-        map[exit_x][exit_y] = 'E';
+        map[exit_y][exit_x] = 'E';
 
         relic_x = new int[3];
         relic_y = new int[3];
@@ -42,7 +42,7 @@ public class Expedition {
                 relic_x[i] = r.nextInt(mapCol);
                 relic_y[i] = r.nextInt(mapRow);
             } while (map[relic_x[i]][relic_y[i]] != '.');
-            map[relic_x[i]][relic_y[i]] = 'R';
+            map[relic_y[i]][relic_x[i]] = 'R';
         }
 
         hazards_x = new int[3];
@@ -52,7 +52,7 @@ public class Expedition {
                 hazards_x[i] = r.nextInt(mapCol);
                 hazards_y[i] = r.nextInt(mapRow);
             } while (map[hazards_x[i]][hazards_y[i]] != '.');
-            map[hazards_x[i]][hazards_y[i]] = 'H';
+            map[hazards_y[i]][hazards_x[i]] = 'H';
         }
 
         
@@ -61,7 +61,7 @@ public class Expedition {
             supply_x = r.nextInt(mapCol);
             supply_y = r.nextInt(mapRow);
         } while (map[supply_x][supply_y] != '.');
-        map[supply_x][supply_y] = 'C';
+        map[supply_y][supply_x] = 'C';
         
         return map;
     }
@@ -84,10 +84,10 @@ public class Expedition {
             if(player_x!=0)player_x-=1; 
         }
         if(moveKey=='s'){
-           if(player_y!=mapCol)player_y+=1;
+           if(player_y!=mapCol-1)player_y+=1;
         }
         if(moveKey=='d'){
-           if(player_x!=mapRow)player_x+=1;  
+           if(player_x!=mapRow-1)player_x+=1;  
         }
         for (int i = 0; i < 3; i++) {
          if(player_y==relic_y[i]&&player_x==relic_x[i])relicPlayer+=1;   
