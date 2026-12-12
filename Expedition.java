@@ -76,10 +76,16 @@ public class Expedition {
         System.out.println("Energy: "+energy);
         System.out.println("Relic: "+relicPlayer);
     }
-    public char[][] move(char moveKey ,int mapRow ,int mapCol,int relicPlayer, int energy,int status,boolean isExit){
+    int status;
+    int relicPlayer;
+    int energy;
+    boolean isExit;
+    public char[][] move(char moveKey ,int mapRow ,int mapCol){
         map[player_y][player_x]='.';
         if(moveKey=='w'){
-            if(player_y!=0)player_y-=1;
+            if(player_y!=0){
+                player_y-=1;
+            }
         }
         if(moveKey=='a'){
             if(player_x!=0)player_x-=1; 
@@ -91,7 +97,11 @@ public class Expedition {
            if(player_x!=mapCol-1)player_x+=1;  
         }
         for (int i = 0; i < 3; i++) {
-         if(player_y==relic_y[i]&&player_x==relic_x[i])relicPlayer+=1;   
+          if(player_y==relic_y[i]&&player_x==relic_x[i]){
+            relicPlayer+=1;
+            relic_x=null;
+            relic_y=null;
+          }   
         }
         for (int i = 0; i < 3; i++) {
          if(player_y==hazards_y[i]&&player_x==hazards_x[i])energy-=2;   

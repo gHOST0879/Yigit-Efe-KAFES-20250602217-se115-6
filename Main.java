@@ -7,8 +7,6 @@ public class Main {
         System.out.println("2. Exit");
         int menu = scanner.nextInt();
         if(menu!=1) System.exit(1);
-        int status = 1;//Status 1.active 2.abandoned 3.defeat 4.victory
-        int relicPlayer=0;
         System.out.println("Please enter the row value and column value of the map (Both between 5 and 12 both included)");
         System.out.println("Row: ");
         int mapRow=scanner.nextInt();
@@ -18,16 +16,18 @@ public class Main {
             System.out.println("Please obey the border rules.");
             System.exit(1);
         }
-        int energy=4*mapCol*mapRow;
-        boolean isExit=false;
         Expedition exp = new Expedition();
+        exp.status = 1;//Status 1.active 2.abandoned 3.defeat 4.victory
+        exp.relicPlayer=0;
+        exp.energy=4*mapCol*mapRow;
+        exp.isExit=false;
         char[][] map=exp.createMap(mapRow, mapCol);
         do{
             exp.printmap(map);
-            exp.printStats(energy, status, relicPlayer, isExit);
+            exp.printStats(exp.energy, exp.status, exp.relicPlayer, exp.isExit);
             System.out.println("Movement: ");
             char moveKey = scanner.next().charAt(0);
-            exp.move(moveKey, mapRow, mapCol,relicPlayer,energy,status,isExit);
-        }while(status==1);
+            exp.move(moveKey, mapRow, mapCol);
+        }while(exp.status==1);
     }
 }
