@@ -24,13 +24,16 @@ public class Main {
         }
         int energy=4*mapCol*mapRow;
         final int maxEnergy=4*mapCol*mapRow;//i havent use ai here i google'd.
+        boolean isExit=false;
         Expedition exp = new Expedition();
         char[][] map=exp.createMap(mapRow, mapCol);
         do{
             exp.printmap(map);
+            System.out.println("Energy: "+energy);
+            System.out.println("Relic Collected: "+relicPlayer);
             System.out.println("Movement: ");
             char moveKey = scanner.next().charAt(0);
-            exp.move(moveKey, mapCol, mapRow);
+            exp.move(moveKey, mapCol, mapRow,relicPlayer,energy,status,isExit);
         }while(status==1);
     }
 }
