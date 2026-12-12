@@ -1,10 +1,13 @@
 
 import java.util.Random;
 
-public class Expedition {  
-    public void map(int mapRow, int mapCol) {
+public class Expedition {
+    char[][] map;  
+    int player_x;
+    int player_y;
+    public char[][] createMap(int mapRow, int mapCol) {
         Random r = new Random();
-        char[][] map = new char[mapRow][mapCol];
+        map = new char[mapRow][mapCol];
 
         for (int i = 0; i < map.length; i++) {
             for (int j = 0; j < map[i].length; j++) {
@@ -16,8 +19,8 @@ public class Expedition {
         int start_y = 0;
         map[start_x][start_y] = 'S';
 
-        int player_x = start_x;
-        int player_y = start_y;
+        player_x = start_x;
+        player_y = start_y;
 
         int exit_x, exit_y;
         do {
@@ -52,12 +55,38 @@ public class Expedition {
             supply_y = r.nextInt(mapCol);
         } while (map[supply_x][supply_y] != '.');
         map[supply_x][supply_y] = 'C';
-
-        for (int i = 0; i < map.length; i++) {
+        
+        return map;
+    }
+    public void printmap(char[][] map){
+         for (int i = 0; i < map.length; i++) {
             for (int j = 0; j < map[i].length; j++) {
                 System.out.print(map[i][j] + " ");
             }
             System.out.println();
+    
         }
+    }
+
+    public char[][] move(char moveKey){
+        if(moveKey=='w'){
+            if(player_y==0);
+            else player_y-=1;
+        }
+        if(moveKey=='a'){
+            if(player_x==0);
+            else player_x-=1;
+        }
+        if(moveKey=='s'){
+           if(player_x==0);
+            else player_x+=1; 
+        }
+        if(moveKey=='d'){
+           if(player_x==0);
+            else player_x+=1;  
+        }
+        
+        
+        return map;
     }
 }
