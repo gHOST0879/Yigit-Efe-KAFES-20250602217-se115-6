@@ -14,9 +14,9 @@ public class Expedition {
     int exit_x;
     int exit_y;
 
-    public char[][] createMap(int mapCol, int mapRow) {
+    public char[][] createMap(int mapRow, int mapCol) {
         Random r = new Random();
-        map = new char[mapCol][mapRow];
+        map = new char[mapRow][mapCol];
 
         for (char[] map1 : map) {
             for (int j = 0; j < map1.length; j++) {
@@ -31,7 +31,7 @@ public class Expedition {
         do {
             exit_x = r.nextInt(mapCol);
             exit_y = r.nextInt(mapRow);
-        } while (map[exit_x][exit_y] != '.');
+        } while (map[exit_y][exit_x] != '.');
         map[exit_y][exit_x] = 'E';
 
         relic_x = new int[3];
@@ -40,7 +40,7 @@ public class Expedition {
             do {
                 relic_x[i] = r.nextInt(mapCol);
                 relic_y[i] = r.nextInt(mapRow);
-            } while (map[relic_x[i]][relic_y[i]] != '.');
+            } while (map[relic_y[i]][relic_x[i]] != '.');
             map[relic_y[i]][relic_x[i]] = 'R';
         }
 
@@ -50,7 +50,7 @@ public class Expedition {
             do {
                 hazards_x[i] = r.nextInt(mapCol);
                 hazards_y[i] = r.nextInt(mapRow);
-            } while (map[hazards_x[i]][hazards_y[i]] != '.');
+            } while (map[hazards_y[i]][hazards_x[i]] != '.');
             map[hazards_y[i]][hazards_x[i]] = 'H';
         }
 
@@ -59,7 +59,7 @@ public class Expedition {
         do {
             supply_x = r.nextInt(mapCol);
             supply_y = r.nextInt(mapRow);
-        } while (map[supply_x][supply_y] != '.');
+        } while (map[supply_y][supply_x] != '.');
         map[supply_y][supply_x] = 'C';
         
         return map;
@@ -72,8 +72,11 @@ public class Expedition {
             System.out.println();
         }
     }
-
-    public char[][] move(char moveKey ,int mapCol ,int mapRow,int relicPlayer, int energy,int status,boolean isExit){
+    public void printStats(int energy,int status,int relicPlayer,boolean isExit){
+        System.out.println("Energy: "+energy);
+        System.out.println("Relic: "+relicPlayer);
+    }
+    public char[][] move(char moveKey ,int mapRow ,int mapCol,int relicPlayer, int energy,int status,boolean isExit){
         map[player_y][player_x]='.';
         if(moveKey=='w'){
             if(player_y!=0)player_y-=1;
@@ -82,10 +85,10 @@ public class Expedition {
             if(player_x!=0)player_x-=1; 
         }
         if(moveKey=='s'){
-           if(player_y!=mapCol-1)player_y+=1;
+           if(player_y!=mapRow-1)player_y+=1;
         }
         if(moveKey=='d'){
-           if(player_x!=mapRow-1)player_x+=1;  
+           if(player_x!=mapCol-1)player_x+=1;  
         }
         for (int i = 0; i < 3; i++) {
          if(player_y==relic_y[i]&&player_x==relic_x[i])relicPlayer+=1;   

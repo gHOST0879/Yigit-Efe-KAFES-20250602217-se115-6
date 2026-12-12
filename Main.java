@@ -21,14 +21,13 @@ public class Main {
         int energy=4*mapCol*mapRow;
         boolean isExit=false;
         Expedition exp = new Expedition();
-        char[][] map=exp.createMap(mapCol, mapRow);
+        char[][] map=exp.createMap(mapRow, mapCol);
         do{
             exp.printmap(map);
-            System.out.println("Energy: "+energy);
-            System.out.println("Relic Collected: "+relicPlayer);
+            exp.printStats(energy, status, relicPlayer, isExit);
             System.out.println("Movement: ");
             char moveKey = scanner.next().charAt(0);
-            exp.move(moveKey, mapCol, mapRow,relicPlayer,energy,status,isExit);
+            exp.move(moveKey, mapRow, mapCol,relicPlayer,energy,status,isExit);
         }while(status==1);
     }
 }
