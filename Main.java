@@ -17,7 +17,7 @@ public class Main {
         int mapRow=scanner.nextInt();
         System.out.println("Column: ");
         int mapCol=scanner.nextInt();
-        if(mapCol>12 && mapCol<5 && mapRow>12 && mapRow<5){
+        if(mapCol>12 || mapCol<5 || mapRow>12 || mapRow<5){
             System.out.println("Please obey the border rules.");
             System.exit(1);
         }
