@@ -27,12 +27,12 @@ public class Expedition {
 
         player_x = 0;
         player_y = 0;
-        map[player_x][player_y] = '@';
+        map[player_y][player_x] = '@';
         do {
             exit_x = r.nextInt(mapCol);
             exit_y = r.nextInt(mapRow);
         } while (map[exit_y][exit_x] != '.');
-        map[exit_y][exit_x] = 'E';
+        map[exit_y][exit_x] = 'X';
 
         relic_x = new int[3];
         relic_y = new int[3];
@@ -99,8 +99,8 @@ public class Expedition {
         for (int i = 0; i < 3; i++) {
           if(player_y==relic_y[i]&&player_x==relic_x[i]){
             relicPlayer+=1;
-            relic_x=null;
-            relic_y=null;
+            relic_x[i]=-1;
+            relic_y[i]=-1;
           }   
         }
         for (int i = 0; i < 3; i++) {
