@@ -31,6 +31,15 @@ public class Main {
             System.out.println("Movement (U/D/L/R): ");
             String moveKey = scanner.next().toUpperCase(); // Küçük harf girilirse de çalışması için
             exp.move(moveKey);
+            String result = exp.move(moveKey);
+            if (result.equals("BLOCKED") || result.equals("INVALID_COMMAND")) {
+                System.out.println("Warning: " + result);
+            }
         } while (exp.getStatus().equals("ACTIVE"));
+        
+        System.out.println(exp.renderMap());
+        System.out.println("Game Over! Status: " + exp.getStatus());
+        System.out.println("Final Score: " + exp.getScore());
+        
     }
 }
