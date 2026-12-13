@@ -28,11 +28,10 @@ public class Main {
             System.out.println("Energy: " + exp.getEnergy());
             System.out.println("Relic: " + exp.getCollectedRelics());
     
-            System.out.println("Movement (U/D/L/R): ");
-            String moveKey = scanner.next().toUpperCase(); // Küçük harf girilirse de çalışması için
-            exp.move(moveKey);
+            System.out.println("Movement (W.A.S.D): ");
+            String moveKey = scanner.next().toUpperCase();
             String result = exp.move(moveKey);
-            if (result.equals("BLOCKED") || result.equals("INVALID_COMMAND")) {
+            if (result.equals("BLOCKED PATH") || result.equals("INVALID COMMAND")) {
                 System.out.println("Warning: " + result);
             }
         } while (exp.getStatus().equals("ACTIVE"));

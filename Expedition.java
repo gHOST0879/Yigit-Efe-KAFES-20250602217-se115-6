@@ -21,9 +21,51 @@ public class Expedition {
     private int maxEnergy;      // 4 * rows * cols
     private int moves;          // Geçerli hamle sayısı
 
-    public char[][] createMap(int mapRow, int mapCol) {
+    public Expedition() {
+        this.map = new char[0][0];
+        this.player_x = -1;
+        this.player_y = -1;
+        this.status = "NOT_STARTED";
+        this.relicPlayer = 0;
+        this.requiredRelics = 0;
+        this.energy = 0;
+        this.maxEnergy = 0;
+        this.moves = 0;
+    }
+
+    public char[][] getMap() {
+        if (map == null || map.length == 0) {
+            return new char[0][0];
+        }
+        char[][] copy = new char[map.length][map[0].length];
+        for (int i = 0; i < map.length; i++) {
+            for (int j = 0; j < map[i].length; j++) {
+                copy[i][j] = map[i][j];
+            }
+        }
+        return copy;
+    }
+
+    public int getRow() { return player_y; }
+    public int getColumn() { return player_x; }
+    public int getEnergy() { return energy; }
+    public int getMaxEnergy() { return maxEnergy; }
+    public int getCollectedRelics() { return relicPlayer; }
+    public int getRequiredRelics() { return requiredRelics; }
+    public int getMoves() { return moves; }
+    public String getStatus() { return status; }
+
+    public int getScore() {
+        if (status.equals("NOT_STARTED")) return 0;
+        return (100 * relicPlayer) + (5 * energy);
+    }
+
+    public boolean startNewGame(int rows,int cols) {
+        if (rows < 5 || rows > 12 || cols < 5 || cols > 12) {
+            return false;
+        }
         Random r = new Random();
-        map = new char[mapRow][mapCol];
+        map = new char[rows][cols];
 
         for (char[] map1 : map) {
             for (int j = 0; j < map1.length; j++) {
@@ -34,10 +76,10 @@ public class Expedition {
 
         player_x = 0;
         player_y = 0;
-        map[player_y][player_x] = '@';
+        map[player_y][player_x] = 'S';
         do {
-            exit_x = r.nextInt(mapCol);
-            exit_y = r.nextInt(mapRow);
+            exit_x = r.nextInt(cols);
+            exit_y = r.nextInt(rows);
         } while (map[exit_y][exit_x] != '.');
         map[exit_y][exit_x] = 'X';
 
@@ -45,8 +87,8 @@ public class Expedition {
         relic_y = new int[3];
         for (int i = 0; i < 3; i++) {
             do {
-                relic_x[i] = r.nextInt(mapCol);
-                relic_y[i] = r.nextInt(mapRow);
+                relic_x[i] = r.nextInt(cols);
+                relic_y[i] = r.nextInt(rows);
             } while (map[relic_y[i]][relic_x[i]] != '.');
             map[relic_y[i]][relic_x[i]] = 'R';
         }
@@ -55,8 +97,8 @@ public class Expedition {
         hazards_y = new int[3];
         for (int i = 0; i < 3; i++) {
             do {
-                hazards_x[i] = r.nextInt(mapCol);
-                hazards_y[i] = r.nextInt(mapRow);
+                hazards_x[i] = r.nextInt(cols);
+                hazards_y[i] = r.nextInt(rows);
             } while (map[hazards_y[i]][hazards_x[i]] != '.');
             map[hazards_y[i]][hazards_x[i]] = 'H';
         }
@@ -64,58 +106,107 @@ public class Expedition {
         
         
         do {
-            supply_x = r.nextInt(mapCol);
-            supply_y = r.nextInt(mapRow);
+            supply_x = r.nextInt(cols);
+            supply_y = r.nextInt(rows);
         } while (map[supply_y][supply_x] != '.');
         map[supply_y][supply_x] = 'C';
         
-        return map;
+        this.requiredRelics = 3;
+        this.relicPlayer = 0;
+        this.moves = 0;
+        this.maxEnergy = 4 * rows * cols;
+        this.energy = this.maxEnergy;
+        this.status = "ACTIVE";
+        return true;
     }
-    public void printmap(char[][] map){
-        for (char[] map1 : map) {
-            for (int j = 0; j < map1.length; j++) {
-                System.out.print(map1[j] + " ");
+
+    public String renderMap() {
+        if (status.equals("NOT_STARTED") || map.length == 0) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < map.length; i++) {
+            for (int j = 0; j < map[i].length; j++) {
+                if (i == player_y && j == player_x) {
+                    sb.append('@');
+                } else {
+                    sb.append(map[i][j]);
+                }
+                if (j < map[i].length - 1) {
+                    sb.append(' ');
+                }
             }
-            System.out.println();
-        }
-    }
-    public void printStats(int energy,int status,int relicPlayer,boolean isExit){
-        System.out.println("Energy: "+energy);
-        System.out.println("Relic: "+relicPlayer);
-    }
-    int status;
-    int relicPlayer;
-    int energy;
-    boolean isExit;
-    public char[][] move(char moveKey ,int mapRow ,int mapCol){
-        map[player_y][player_x]='.';
-        if(moveKey=='w'){
-            if(player_y!=0){
-                player_y-=1;
+            if (i < map.length - 1) {
+                sb.append('\n');
             }
         }
-        if(moveKey=='a'){
-            if(player_x!=0)player_x-=1; 
-        }
-        if(moveKey=='s'){
-           if(player_y!=mapRow-1)player_y+=1;
-        }
-        if(moveKey=='d'){
-           if(player_x!=mapCol-1)player_x+=1;  
-        }
-        for (int i = 0; i < 3; i++) {
-          if(player_y==relic_y[i]&&player_x==relic_x[i]){
-            relicPlayer+=1;
-            relic_x[i]=-1;
-            relic_y[i]=-1;
-          }   
-        }
-        for (int i = 0; i < 3; i++) {
-         if(player_y==hazards_y[i]&&player_x==hazards_x[i])energy-=2;   
-        }
-        if(player_y==supply_y&&player_x==supply_x)energy+=5;   
-        if(player_y==exit_y&&player_x==exit_x) isExit=true;
-        map[player_y][player_x]='@';
-        return map;
+        return sb.toString();
     }
+
+    public String move(String direction) {
+        if (!status.equals("ACTIVE")) {
+            return "NOT_ACTIVE";
+        }
+        if (!direction.equals("W") && !direction.equals("S") 
+                && !direction.equals("A") && !direction.equals("D")) {
+            return "INVALID_COMMAND";
+        }
+
+        int next_x = player_x;
+        int next_y = player_y;
+
+        if (direction.equals("W")) next_y--;
+        else if (direction.equals("S")) next_y++;
+        else if (direction.equals("A")) next_x--;
+        else if (direction.equals("D")) next_x++;
+
+        if (next_y < 0 || next_y >= map.length || next_x < 0 || next_x >= map[0].length) {
+            return "BLOCKED";
+        }
+
+        player_x = next_x;
+        player_y = next_y;
+        moves++;
+        energy--;
+
+        if (energy <= 0) {
+            energy = 0;
+            status = "DEFEAT";
+            return "DEFEAT";
+        }
+
+        char currentTile = map[player_y][player_x];
+
+        if (currentTile == 'R') {
+            relicPlayer++;
+            map[player_y][player_x] = '.';
+        } else if (currentTile == 'H') {
+            energy -= 2;
+        } else if (currentTile == 'C') {
+            energy = Math.min(maxEnergy, energy + 5);
+            map[player_y][player_x] = '.';
+        }
+
+        if (energy <= 0) {
+            energy = 0;
+            status = "DEFEAT";
+            return "DEFEAT";
+        }
+
+        if (currentTile == 'X') {
+            if (relicPlayer == requiredRelics) {
+                status = "VICTORY";
+                return "VICTORY";
+            } else {
+                status = "ABANDONED";
+                return "ABANDONED";
+            }
+        }
+
+        return "MOVED";
+    }
+
+
+
+
 }
