@@ -2,17 +2,24 @@
 import java.util.Random;
 
 public class Expedition {
-    char[][] map;  
-    int player_x;
-    int player_y;
-    int[] relic_x;
-    int[] relic_y;
-    int supply_x;
-    int supply_y;
-    int[] hazards_x;
-    int[] hazards_y;
-    int exit_x;
-    int exit_y;
+    private char[][] map;
+    private int player_x;
+    private int player_y;
+    private int[] relic_x;
+    private int[] relic_y;
+    private int supply_x;
+    private int supply_y;
+    private int[] hazards_x;
+    private int[] hazards_y;
+    private int exit_x;
+    private int exit_y;
+
+    private String status;      // int yerine String: "NOT_STARTED", "ACTIVE", "VICTORY", "DEFEAT", "ABANDONED"
+    private int relicPlayer;    // Toplanan relic sayısı
+    private int requiredRelics; // Başlangıçtaki relic sayısı (3)
+    private int energy;
+    private int maxEnergy;      // 4 * rows * cols
+    private int moves;          // Geçerli hamle sayısı
 
     public char[][] createMap(int mapRow, int mapCol) {
         Random r = new Random();
