@@ -42,5 +42,8 @@ public class Main {
         System.out.println("Game Over! Status: " + exp.getStatus());
         System.out.println("Final Score: " + exp.getScore());
         
+        String path="Result.txt";
+
+
     }
 }
