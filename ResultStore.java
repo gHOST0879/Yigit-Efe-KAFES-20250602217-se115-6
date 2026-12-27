@@ -1,4 +1,4 @@
 public class ResultStore {
-    //reads and writes result
+    //reads and writes result files
     
 }

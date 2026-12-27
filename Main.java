@@ -9,6 +9,8 @@ public class Main {
         
         int menu = scanner.nextInt();
         if(menu!=1) System.exit(1);
+
+        System.out.println("Game Rules and Info: main goal is reaching exit with all relics collected with a positive energy remained.\n if you reach exit without all the relics you lose. \n if your energy goes zero without reaching exit you lose.\n Movement with W/A/S/D.\n\n MAY THE FORCE BE WITH YOU.  ");
         
         System.out.println("Please enter the row value and column value of the map (Both between 5 and 12 both included)");
         System.out.println("Row: ");
