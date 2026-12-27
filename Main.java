@@ -43,6 +43,18 @@ public class Main {
         System.out.println("Final Score: " + exp.getScore());
         
         String path="Result.txt";
+        
+        System.out.println("Please Enter Your Name:");
+        String currentPlayerName = scanner.next();
+        if(ResultStore.appendScore(path, currentPlayerName, exp.getScore(), exp.getStatus())){
+            ResultStore.writeScore(path, currentPlayerName, exp.getScore(), exp.getStatus());
+        }
+        String[][] loadRecordsOutcome=ResultStore.loadRecords(path);
+        System.out.println("NAME | SCORE | STATUS");
+        for(int i=0;i<loadRecordsOutcome.length;i++){
+            System.out.println(loadRecordsOutcome[i][0]+" | "+loadRecordsOutcome[i][1]+" | "+loadRecordsOutcome[i][2]);
+        }
+        System.out.println("Highest Score: "+loadRecordsOutcome[ResultStore.highestScore(loadRecordsOutcome)][0]+" | "+loadRecordsOutcome[ResultStore.highestScore(loadRecordsOutcome)][1]+" | "+loadRecordsOutcome[ResultStore.highestScore(loadRecordsOutcome)][2]);
 
 
     }
