@@ -1,4 +1,0 @@
-request a player name  and append its score to result.txt sho the highest score with load score try catch if saving fails or if no winning records path data/result.txt wording and and layout of the console message will effect the grade
-append loadingscore and highest score
-use | between name score and staatus
-a valid name has to be max 20 characters in ascıı
