@@ -1,0 +1,3 @@
+Repository link:https://github.com/gHOST0879/Yigit-Efe-KAFES-20250602217-se115-6
+Full SHA:393c5000e93243fa2141e5db79848f2c3d800d65
+Milestone Note: Completed the tasks in 4 and finished ersult store and methods tested it works well handles errors try catch bloks are working path can be changed for further decisions.

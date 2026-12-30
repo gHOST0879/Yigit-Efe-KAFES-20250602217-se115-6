@@ -1,0 +1,4 @@
+Repository Link: https://github.com/gHOST0879/Yigit-Efe-KAFES-20250602217-se115-6
+Full SHA: 070e5373855c10d410759a947b9581799b6015bd
+Milestone Note: completed prerequisities in stage 1 and added another classes but left blank 
+variables and constants added there is no ai use in the stage 1.
